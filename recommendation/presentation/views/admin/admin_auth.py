@@ -34,11 +34,15 @@ class AdminTokenObtainPairSerializer(TokenObtainPairSerializer):
         if not self.user.is_staff:
             raise serializers.ValidationError("Only admin users can log in.")
 
-        data['refresh'] = str(self.get_token(self.user))
-        data['access'] = str(self.get_token(self.user).access_token)
-        data['username'] = self.user.username
-        return data
-
+       
+        return {
+            "username": self.user.username,
+            "email": self.user.email,
+            "tokens": {
+                "refresh": data['refresh'],
+                "access": data['access'],
+            }
+        }
 
 class AdminLoginView(TokenObtainPairView):
     serializer_class = AdminTokenObtainPairSerializer
