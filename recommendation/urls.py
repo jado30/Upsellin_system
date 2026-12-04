@@ -1,33 +1,58 @@
 from django.urls import path
-from recommendation.presentation.views.auth_views import RegisterView, LoginView
-from recommendation.presentation.views.profile_view import UserProfileView, UpdateProfileView
-from recommendation.presentation.views.stats_views import HomeDashboardView
-from recommendation.presentation.views.AI_report_view import AIModelMetrics
-from recommendation.presentation.views.admin_auth import AdminRegisterView,AdminLoginView
+from recommendation.presentation.views.user.auth_views import RegisterView, LoginView
+from recommendation.presentation.views.user.profile_view import UserProfileView, UpdateProfileView
+from recommendation.presentation.views.admin.stats_views import HomeDashboardView
+from recommendation.presentation.views.admin.admin_auth import AdminRegisterView,AdminLoginView
+# from recommendation.presentation.views.Cluster_admin import (
+#     # ClusterPackageListCreateView,
+#     # ClusterPackageDetailView,
+# )
 
-from recommendation.presentation.views.usage_views import (
+# from recommendation.presentation.views.Clustermodel_views import PredictUserUsageView
+from recommendation.presentation.views.admin.usage_views import (
     ActivePackageView, AddUsageLogView, ActivatedPackagesView,
     UsageLogListView, UsagePercentageView, MonthlyUsageStatsView
 )
-from recommendation.presentation.views.Accuracy_views import GeneratePredictionAccuracyView
+from django.urls import path
+from recommendation.presentation.views.user.Suggested_packages import (
+    AcceptPackageView, RejectPackageView
+)
+from recommendation.presentation.views.admin.admin_user_profile import UserDashboardView
+
+from recommendation.presentation.views.user.Suggested_packages import SuggestedPackagesListView
+
+from recommendation.presentation.views.user.All_packages_views import ClusterPredictionView
+from recommendation.presentation.views.user.Coldstart_views import ColdStartClusterView
+
 # from recommendation.domain import PredictionsAccuracyLog
 # from recommendation.presentation.views.report_view import AIPerformanceReportView
+from recommendation.presentation.views.admin.User_profile import (UserDetailView,UserUsageDetailsView,UserPredictionVsActualView)
+from recommendation.presentation.views.admin.User_profile import UserCurrentMonthSummaryView
 
-from recommendation.presentation.views.User_profile import (UserDetailView,UserUsageDetailsView,UserPredictionVsActualView)
-
-from recommendation.presentation.views.report_view import (
-    UserPerformanceReportView, SystemReportView, AIPerformanceReportView
-)
 from rest_framework_simplejwt.views import (
     TokenObtainPairView,
     TokenRefreshView,
 )
-from recommendation.presentation.views.Alluser_views import (
+from recommendation.presentation.views.admin.Alluser_views import (
     UserListView,
     UserDistributionByAgeRange,
     UserDistributionByLocation
 )
-
+from recommendation.presentation.views.admin.User_profile import (
+    UserDetailView,
+    UserUsageDetailsView,
+    UserPredictionVsActualView,
+    UserCurrentMonthSummaryView
+)
+from recommendation.presentation.views.user.custom_package_views import (
+    CustomPackageListCreateView,
+    CustomPackageDetailView,
+    ActivateCustomPackageView)
+from recommendation.presentation.views.admin.Cluster_admin import (
+    ClusterPackageListView,
+    ClusterPackageCreateView,
+    ClusterPackageRetrieveUpdateDeleteView,
+)
 
 urlpatterns = [
     path('register/', RegisterView.as_view(), name='register'),
@@ -40,8 +65,6 @@ urlpatterns = [
     path('usage/', UsageLogListView.as_view(), name='get_usage_logs'),
     path('usage/percentage/', UsagePercentageView.as_view(), name='usage_percentage'),
     path('usage/monthly/', MonthlyUsageStatsView.as_view(), name='monthly_usage'),
-    path('report/performance/', UserPerformanceReportView.as_view(), name='performance_report'),
-    path('report/system/', SystemReportView.as_view(), name='system_report'),
     # path('report/ai/', AIPerformanceReportView.as_view(), name='ai_report'),
     path('token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
     path('token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
