@@ -21,7 +21,6 @@ class HomeDashboardView(APIView):
             male_percent = (male_count / total_users * 100) if total_users else 0
             female_percent = (female_count / total_users * 100) if total_users else 0
 
-            # استهلاك حسب الجنس
             usage_by_gender = (
                 User.objects.values('gender')
                 .annotate(
@@ -31,20 +30,18 @@ class HomeDashboardView(APIView):
                 )
             )
 
-            # استهلاك حسب المحافظة
             usage_by_location = (
                 User.objects.values('location')
                 .annotate(
-                    total_usage=Sum('usagelog__internet_used') +
-                                Sum('usagelog__call_used') +
-                                Sum('usagelog__sms_used')
+                    internet=Sum('usagelog__internet_used'),
+                    calls=Sum('usagelog__call_used'),
+                    sms=Sum('usagelog__sms_used')
                 )
-                .order_by('-total_usage')
+                .order_by('-internet') 
             )
 
             top_locations = usage_by_location[:5]
 
-            # إحصائيات الاقتراحات
             suggested_count = SuggestedPackage.objects.count()
             accepted_count = FeedbackLog.objects.filter(accepted=True).count()
 

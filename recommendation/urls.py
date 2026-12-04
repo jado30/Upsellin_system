@@ -52,13 +52,14 @@ urlpatterns = [
     path('users/<int:user_id>/profile/', UserDetailView.as_view(), name="user_profile"),
     path('users/<int:user_id>/usage-details/', UserUsageDetailsView.as_view(), name="user_usage_details"),
     path('users/<int:user_id>/prediction-vs-actual/', UserPredictionVsActualView.as_view(), name="user_prediction_vs_actual"),
+    path('users/<int:user_id>/', UserDetailView.as_view(), name="user_detail"),
     path('report/ai/', AIPerformanceReportView.as_view(), name="ai_report"), 
     path("accuracy/", GeneratePredictionAccuracyView.as_view()),
     path("admin/register/", AdminRegisterView.as_view()),
     path("admin/login/", AdminLoginView.as_view()),
 
 ]
-    
+
 
 
 
